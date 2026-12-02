@@ -29,11 +29,11 @@ export function TodoPopover({
     setErr("");
     try {
       const detail = await fetchDetail(seq);
-      const start = detail.indexOf("{"); // detail 可能带 "TodoWrite " 前缀
+      const start = detail.indexOf("{"); // detail may carry a "TodoWrite " prefix
       const parsed = JSON.parse(start >= 0 ? detail.slice(start) : detail);
       setTodos(Array.isArray(parsed?.todos) ? parsed.todos : []);
     } catch {
-      setErr("解析 Todo 失败");
+      setErr("Failed to parse Todo");
       setTodos(null);
     } finally {
       setLoading(false);
@@ -53,7 +53,7 @@ export function TodoPopover({
         <button
           type="button"
           disabled={disabled}
-          title={disabled ? "本会话暂无 Todo" : "查看最近 Todo"}
+          title={disabled ? "No Todo in this session" : "View latest Todo"}
           className="text-muted-foreground/70 hover:text-primary flex items-center gap-0.5 text-xs disabled:pointer-events-none disabled:opacity-40"
         >
           <ListTodo className="size-3" />
@@ -62,11 +62,11 @@ export function TodoPopover({
       </PopoverTrigger>
       <PopoverContent align="end" className="max-h-80 w-80 overflow-auto p-2">
         <p className="text-muted-foreground px-1 pb-1 text-[11px] font-medium">
-          最近 Todo{loading ? " · 加载中…" : ""}
+          Latest Todo{loading ? " · Loading…" : ""}
         </p>
         {err && <p className="text-destructive px-1 text-xs">{err}</p>}
         {todos && todos.length === 0 && !loading && (
-          <p className="text-muted-foreground px-1 text-xs">（空）</p>
+          <p className="text-muted-foreground px-1 text-xs">(empty)</p>
         )}
         <ul className="space-y-0.5">
           {(todos ?? []).map((t, i) => (
